@@ -96,7 +96,7 @@ export function WorksSection() {
 
             {/* Right: Authentic 3D Widescreen Studio Display */}
             <div className="lg:col-span-7 flex justify-center">
-              <div className="w-full max-w-lg rounded-xl border border-border-subtle bg-[#0B0B0E] p-2 sm:p-2.5 shadow-2xl transition-transform duration-700 group-hover:scale-[1.02]">
+              <div className="w-full max-w-lg rounded-xl border border-border-subtle bg-[#0B0B0E] p-2 sm:p-2.5 shadow-md transition-transform duration-700 group-hover:scale-[1.02]">
                 {/* Hardware Bezel Header */}
                 <div className="flex items-center justify-between px-2.5 sm:px-3 py-1 sm:py-1.5 border-b border-border-subtle text-[10px] font-mono text-ink-muted">
                   <div className="flex items-center gap-1.5">
@@ -191,7 +191,7 @@ export function WorksSection() {
 
             {/* Realistic 3D Smartphone Frame (9:16) */}
             <div className="flex justify-center my-3">
-              <div className="w-44 sm:w-52 rounded-[22px] sm:rounded-[26px] border-[2.5px] border-zinc-700/80 bg-black p-1.5 sm:p-2 shadow-2xl relative transition-transform duration-700 group-hover:scale-105 group-hover:-rotate-1">
+              <div className="w-44 sm:w-52 rounded-[22px] sm:rounded-[26px] border-[2.5px] border-zinc-700/80 bg-black p-1.5 sm:p-2 shadow-md relative transition-transform duration-700 group-hover:scale-105 group-hover:-rotate-1">
                 {/* Dynamic Camera Island */}
                 <div className="w-12 sm:w-14 h-2.5 sm:h-3 bg-zinc-900 rounded-full mx-auto mb-1.5 flex items-center justify-end pr-1.5">
                   <span className="w-1 h-1 rounded-full bg-zinc-800" />
@@ -290,7 +290,7 @@ export function WorksSection() {
                 </div>
 
                 {/* Layer 1 (Front Active) */}
-                <div className="absolute inset-x-0 top-6 sm:top-7 h-28 sm:h-32 rounded-xl border border-accent/40 bg-zinc-950 p-3 transform translate-y-2 shadow-2xl flex flex-col justify-between">
+                <div className="absolute inset-x-0 top-6 sm:top-7 h-28 sm:h-32 rounded-xl border border-accent/40 bg-zinc-950 p-3 transform translate-y-2 shadow-md flex flex-col justify-between">
                   <div className="flex justify-between text-[9px] sm:text-[10px] font-mono text-accent">
                     <span>LAYER 01: CAMERA TRANSITION</span>
                     <span>AE COMP</span>

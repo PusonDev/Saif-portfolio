@@ -133,7 +133,7 @@ export function Navbar() {
 
       {/* Mobile & Tablet Slide-down Navigation Menu */}
       {mobileMenuOpen && (
-        <div className="lg:hidden fixed top-20 left-4 right-4 z-40 rounded-2xl border border-border-strong bg-canvas/95 backdrop-blur-2xl p-6 shadow-2xl flex flex-col gap-4">
+        <div className="lg:hidden fixed top-20 left-4 right-4 z-40 rounded-2xl border border-border-strong bg-canvas/95 backdrop-blur-2xl p-6 shadow-md flex flex-col gap-4">
           <div className="flex flex-col gap-3">
             {portfolioData.navigation.map((item) => (
               <a

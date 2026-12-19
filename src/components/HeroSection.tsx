@@ -160,7 +160,7 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Right Column: Seamless Studio Portrait Frame (6 Cols on Desktop) */}
+        {/* Right Column: Continuous Studio Portrait Frame (6 Cols on Desktop) */}
         <div className="lg:col-span-6 flex justify-center lg:justify-end w-full">
           <div className="w-full max-w-[340px] sm:max-w-lg lg:max-w-none relative group overflow-hidden rounded-2xl border border-border-subtle bg-surface-1 shadow-lg shadow-black/[0.03] dark:shadow-none">
             <div className="relative aspect-[4/3] w-full overflow-hidden">
@@ -173,7 +173,7 @@ export function HeroSection() {
                 className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 560px"
               />
-              {/* Seamless Canvas Vignette Fade */}
+              {/* Smooth Canvas Vignette Fade */}
               <div className="portrait-vignette" />
               <div className="specular-top-light" />
             </div>
@@ -191,7 +191,7 @@ export function HeroSection() {
       </div>
 
       {/* =========================================================================
-          MOTION PRODUCTION SUITE — SEAMLESS OPEN STRIP (RIGHT-TO-LEFT)
+          MOTION PRODUCTION SUITE — CONTINUOUS OPEN STRIP (RIGHT-TO-LEFT)
           Zero side borders, strictly aligned to container margin, blended into bg
           ========================================================================= */}
       <div className="mt-8 sm:mt-11 select-none w-full">
@@ -204,7 +204,7 @@ export function HeroSection() {
           <span className="text-[9px] text-ink-muted hidden sm:inline">Right-to-Left · Hover to Pause</span>
         </div>
 
-        {/* Seamless Open Strip: No side borders, smoothly blended into bg */}
+        {/* Continuous Open Strip: No side borders, smoothly blended into bg */}
         <div className="relative w-full overflow-hidden border-y border-border-subtle py-3 sm:py-3.5 bg-transparent group/marquee">
           {/* Left & Right Smooth Edge Fade Masks that blend into canvas on both sides */}
           <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-12 sm:w-24 z-10 bg-gradient-to-r from-canvas via-canvas/90 to-transparent" />
@@ -229,7 +229,7 @@ export function HeroSection() {
               ))}
             </div>
 
-            {/* Seamless Duplicate Group for Infinite Loop */}
+            {/* Duplicate Group for Infinite Loop */}
             <div className="flex items-center gap-8 sm:gap-12 shrink-0" aria-hidden="true">
               {MONO_LOGOS.map((item, idx) => (
                 <div

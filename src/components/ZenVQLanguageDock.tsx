@@ -479,7 +479,7 @@ export function ZenVQLanguageDock({
             dropDirection === "up"
               ? "bottom-full mb-2.5 right-0 w-[min(20rem,calc(100vw-1.5rem))]"
               : "top-full mt-2.5 right-0 w-[min(20rem,calc(100vw-1.5rem))]"
-          } rounded-2xl border p-3.5 z-[9999] animate-in fade-in zoom-in-95 duration-150 shadow-2xl ${
+          } rounded-2xl border p-3.5 z-[9999] animate-in fade-in zoom-in-95 duration-150 shadow-md ${
             isLight
               ? "border-slate-200 bg-white text-slate-900 shadow-[0_20px_50px_rgba(15,23,42,0.14)]"
               : "border-white/10 bg-[#111114] text-white shadow-[0_20px_50px_rgba(0,0,0,0.85)]"

@@ -6,7 +6,7 @@
 
 :root,
 .dark {
-  /* Dark Luxury System (Default) - Seamless Invisible-Box & Hairline Tokens */
+  /* Dark Luxury System (Default) - Continuous Invisible-Box & Hairline Tokens */
   --bg-canvas: #09090B;
   --bg-surface-1: rgba(255, 255, 255, 0.015);
   --bg-surface-hover: rgba(255, 255, 255, 0.035);
@@ -108,7 +108,7 @@ body {
   border-radius: 9999px;
 }
 
-/* Seamless Invisible-Box & Hairline Editorial Surfaces */
+/* Continuous Invisible-Box & Hairline Editorial Surfaces */
 .luxury-card {
   position: relative;
   background-color: var(--bg-surface-1);
@@ -173,7 +173,7 @@ body {
   animation-play-state: paused !important;
 }
 
-/* Seamless Portrait Canvas Blend Vignette */
+/* Continuous Portrait Canvas Blend Vignette */
 .portrait-vignette {
   position: absolute;
   inset: 0;
