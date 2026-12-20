@@ -1,0 +1,33 @@
+# Saif Portfolio (`saif.zenvq.com`)
+
+## 1. Identity & Stack
+- **Purpose:** Editorial motion design and creative portfolio.
+- **Stack:** Next.js 14 App Router (`src/app`), React 18, Tailwind CSS, Framer Motion, Lucide and Sharp.
+- **Deploy Target:** Cloudflare Pages (`saif`, `saif.zenvq.com`, Git `main` auto-deploy enabled).
+- **GitHub:** `PusonDev/Saif-portfolio`.
+
+## 2. Architecture & Directory Map
+- `src/app/` — App Router (`layout.tsx`, `globals.css`, `page.tsx`).
+- `src/components/` — `HeroSection.tsx`, `Navbar.tsx`, `WorksSection.tsx`, `ProjectInquirySection.tsx`, `ZenVQLanguageDock.tsx`.
+- `public/` — `_headers`, `llms.txt`, `llms-full.txt`, `robots.txt`.
+- **Tier 1 Pointers:** [README.md](./README.md) | [editorial-motion-portfolio.md](./.agents/skills/editorial-motion-portfolio.md)
+
+## 3. Data, State & Contracts
+- **Static Portfolio:** Client-side inquiry UI and Zod-validated form inputs; zero backend DB secrets.
+- **CSP & Framing:** Preserves OWASP headers in `public/_headers` with cross-subdomain preview support.
+
+## 4. Environment & Commands
+- **Env Var Names Only:** `CLOUDFLARE_API_TOKEN` (for manual `wrangler` deploy only).
+- **Commands:**
+  - `npm run dev` — Local dev on port `3006` (`node run-build.js dev -p 3006`)
+  - `npm run build` — Production static export (`out/`)
+  - `npm run deploy` — Build + `wrangler pages deploy out --project-name=saif` (auto-deploy active on Git push)
+
+## 5. Architectural Invariants & Gotchas
+- **Policies:** Zero Oxford commas, 100% Halal media (zero female imagery, zero music), zero `shadow-2xl`, zero `Seamless` buzzwords, return link to `https://zenvq.com`.
+
+## 6. Active Work & Rolling Log
+- **Current Focus:** Maintain `99%` live audit score (`83ms` latency, `100%` Security) and `100/100` `slop_linter` pass.
+- **2026-12-20:** Bootstrapped `CONTEXT.md`.
+- **2026-12-19:** `93abb8a` replaced 8 `Seamless` buzzwords and 5 `shadow-2xl` (`100/100 PASS`).
+- **2026-11-25:** Connected GitHub repo and enabled Cloudflare Pages auto-deploy (`Git Provider: Yes`).
