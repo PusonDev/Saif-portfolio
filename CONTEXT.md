@@ -25,7 +25,7 @@
 
 ## 5. Architectural Invariants & Gotchas
 - **Policies:** Zero Oxford commas, 100% Halal media (zero female imagery, zero music), zero `shadow-2xl`, zero `Seamless` buzzwords, return link to `https://zenvq.com`.
-- **Head and foot speak like a motion designer.** The bar is a timeline with a keyframe for every section (`ScrollTimeline.tsx`). The rows of the phone menu are layers whose bars grow one after the other. The page ends with a composition that plays the letters of the name, and visitors can pull the playhead and the keyframes (`TimelineFoot.tsx`).
+- **Head and foot speak like a motion designer.** The bar is a timeline with a keyframe for every section (`ScrollTimeline.tsx`). The rows of the phone menu are layers whose bars grow one after the other. The page ends with a composition that plays the letters of the name, and whoever moves over the timeline scrubs through the film (`TimelineFoot.tsx`).
 - **Colours with a transparency:** the Tailwind colours here are CSS variables, so classes like `bg-canvas/90` are left out without a warning. Use `.bar-paper` or `color-mix` in `globals.css`.
 
 ## 6. Active Work & Rolling Log
