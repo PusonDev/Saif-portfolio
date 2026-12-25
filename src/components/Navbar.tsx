@@ -14,9 +14,17 @@ export function Navbar() {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 30);
     };
+    handleScroll(); // a page that is loaded again can already stand in the middle
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const close = (e: KeyboardEvent) => { if (e.key === "Escape") setMobileMenuOpen(false); };
+    window.addEventListener("keydown", close);
+    return () => window.removeEventListener("keydown", close);
+  }, [mobileMenuOpen]);
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     if (href.startsWith("#")) {
@@ -175,7 +183,7 @@ export function Navbar() {
               href="https://zenvq.com"
               target="_blank"
               rel="noreferrer"
-              className="py-2 text-xs font-mono uppercase tracking-wider text-ink-muted text-center notranslate"
+              className="py-2 text-xs font-mono uppercase tracking-wider text-ink-secondary text-center notranslate"
               translate="no"
             >
               Part of ZenVQ ↗
