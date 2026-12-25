@@ -216,14 +216,15 @@ export function ProjectInquirySection() {
 
             {/* Step 1: Project Type */}
             <div className="space-y-1.5">
-              <label className="text-xs font-mono uppercase tracking-wider text-ink-muted">
+              <p id="ask-type" className="text-xs font-mono uppercase tracking-wider text-ink-muted">
                 1. Select Motion Type:
-              </label>
-              <div className="flex flex-wrap gap-1.5">
+              </p>
+              <div role="group" aria-labelledby="ask-type" className="flex flex-wrap gap-1.5">
                 {PROJECT_TYPES.map((t) => (
                   <button
                     key={t}
                     type="button"
+                    aria-pressed={projectType === t}
                     onClick={() => setProjectType(t)}
                     className={`px-3 py-1.5 rounded-lg text-xs font-mono uppercase tracking-wider transition-all duration-200 border cursor-pointer ${
                       projectType === t
@@ -239,14 +240,15 @@ export function ProjectInquirySection() {
 
             {/* Step 2: Format Output */}
             <div className="space-y-1.5">
-              <label className="text-xs font-mono uppercase tracking-wider text-ink-muted">
+              <p id="ask-format" className="text-xs font-mono uppercase tracking-wider text-ink-muted">
                 2. Target Aspect Ratio:
-              </label>
-              <div className="flex flex-wrap gap-1.5">
+              </p>
+              <div role="group" aria-labelledby="ask-format" className="flex flex-wrap gap-1.5">
                 {FORMATS.map((f) => (
                   <button
                     key={f}
                     type="button"
+                    aria-pressed={format === f}
                     onClick={() => setFormat(f)}
                     className={`px-3 py-1.5 rounded-lg text-xs font-mono uppercase tracking-wider transition-all duration-200 border cursor-pointer ${
                       format === f
@@ -262,14 +264,15 @@ export function ProjectInquirySection() {
 
             {/* Step 3: Target Timeline */}
             <div className="space-y-1.5">
-              <label className="text-xs font-mono uppercase tracking-wider text-ink-muted">
+              <p id="ask-time" className="text-xs font-mono uppercase tracking-wider text-ink-muted">
                 3. Production Timeline:
-              </label>
-              <div className="flex flex-wrap gap-1.5">
+              </p>
+              <div role="group" aria-labelledby="ask-time" className="flex flex-wrap gap-1.5">
                 {TIMELINES.map((tm) => (
                   <button
                     key={tm}
                     type="button"
+                    aria-pressed={timeline === tm}
                     onClick={() => setTimeline(tm)}
                     className={`px-3 py-1.5 rounded-lg text-xs font-mono uppercase tracking-wider transition-all duration-200 border cursor-pointer ${
                       timeline === tm
@@ -298,10 +301,13 @@ export function ProjectInquirySection() {
             {/* Step 4: Client Inputs */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
               <div className="space-y-1">
-                <label className="text-xs font-mono uppercase tracking-wider text-ink-muted">
+                <label htmlFor="ask-name" className="text-xs font-mono uppercase tracking-wider text-ink-muted">
                   Your Name *
                 </label>
                 <input
+                  id="ask-name"
+                  aria-required="true"
+                  autoComplete="name"
                   type="text"
                   placeholder="e.g. Alex Vance"
                   value={clientName}
@@ -311,10 +317,12 @@ export function ProjectInquirySection() {
               </div>
 
               <div className="space-y-1">
-                <label className="text-xs font-mono uppercase tracking-wider text-ink-muted">
+                <label htmlFor="ask-contact" className="text-xs font-mono uppercase tracking-wider text-ink-muted">
                   WhatsApp or Email *
                 </label>
                 <input
+                  id="ask-contact"
+                  aria-required="true"
                   type="text"
                   placeholder="e.g. +1 555... or name@co.com"
                   value={contactHandle}
@@ -325,10 +333,11 @@ export function ProjectInquirySection() {
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs font-mono uppercase tracking-wider text-ink-muted">
+              <label htmlFor="ask-note" className="text-xs font-mono uppercase tracking-wider text-ink-muted">
                 Brief Scope Note (Optional)
               </label>
               <textarea
+                id="ask-note"
                 rows={2}
                 placeholder="Mention script length, visual references or project goals..."
                 value={projectBrief}
