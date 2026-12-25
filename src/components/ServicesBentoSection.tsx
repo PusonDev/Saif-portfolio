@@ -22,7 +22,7 @@ export function ServicesBentoSection() {
         <div className="space-y-1">
           <div className="inline-flex items-center gap-2 text-[10px] sm:text-[11px] font-mono uppercase tracking-widest text-accent">
             <LayoutGrid className="w-3.5 h-3.5" />
-            <span>04 / Capabilities</span>
+            <span>Capabilities</span>
           </div>
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-ink-primary">
             Consolidated motion disciplines and production <span className="font-serif italic font-normal">standards.</span>

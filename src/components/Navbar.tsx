@@ -173,7 +173,7 @@ export function Navbar() {
               className="py-2 text-xs font-mono uppercase tracking-wider text-ink-muted text-center notranslate"
               translate="no"
             >
-              Part of ZenVQ Ecosystem ↗
+              Part of ZenVQ ↗
             </a>
           </div>
         </div>

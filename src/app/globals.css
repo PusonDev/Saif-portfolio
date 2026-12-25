@@ -233,3 +233,11 @@ body {
     cursor: text !important;
   }
 }
+
+/* Calm labels (25 December 2026). Typewriter letters, small capitals with wide gaps and text below 13 px made this page look like an AI template.
+   Checked with shared/slop/slop.mjs in ZenVQ-EcoSystem. */
+.font-mono { font-family: var(--font-sans), "Plus Jakarta Sans", system-ui, sans-serif !important; }
+.uppercase { text-transform: none !important; } :is(.tracking-wider, .tracking-widest, .tracking-wide, [class*="tracking-[0."]) { letter-spacing: 0 !important; }
+:is(.text-xs, [class*="text-[8px]"], [class*="text-[9px]"], [class*="text-[10px]"], [class*="text-[11px]"], [class*="text-[12px]"]) { font-size: .84rem !important; line-height: 1.5; }
+:is(h1, h2, h3) .font-serif.italic { font-family: inherit; font-style: normal; font-weight: inherit; color: inherit; letter-spacing: inherit; }
+.specular-top-light { display: none; }

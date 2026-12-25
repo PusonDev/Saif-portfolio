@@ -19,7 +19,7 @@ export function WorksSection() {
         <div className="space-y-1">
           <div className="inline-flex items-center gap-2 text-[10px] sm:text-[11px] font-mono uppercase tracking-widest text-accent">
             <Film className="w-3.5 h-3.5" />
-            <span>02 / Motion Showcase</span>
+            <span>Motion Showcase</span>
           </div>
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-ink-primary">
             3D multi-device motion <span className="font-serif italic font-normal">gallery.</span>
@@ -67,7 +67,7 @@ export function WorksSection() {
               </h3>
 
               <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed font-normal">
-                Engineered product walkthroughs and dynamic text choreography in After Effects using weighted Bezier curves.
+                Product films and moving text, made in After Effects. The curves are set by hand.
               </p>
 
               <div className="flex flex-wrap gap-1.5 sm:gap-2 pt-1">
@@ -181,7 +181,7 @@ export function WorksSection() {
               </div>
 
               <h3 className="text-base sm:text-xl font-bold text-ink-primary tracking-tight">
-                High-Retention Promotional Reels
+                Short promotional reels
               </h3>
 
               <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed font-normal">

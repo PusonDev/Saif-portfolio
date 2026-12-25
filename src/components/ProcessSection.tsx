@@ -14,10 +14,10 @@ export function ProcessSection() {
         <div className="space-y-1">
           <div className="inline-flex items-center gap-2 text-[10px] sm:text-[11px] font-mono uppercase tracking-widest text-accent">
             <ShieldCheck className="w-3.5 h-3.5" />
-            <span>05 / Execution and Trust</span>
+            <span>How I work</span>
           </div>
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-ink-primary">
-            Verified credentials, 4-step cadence and client <span className="font-serif italic font-normal">guarantees.</span>
+            Four steps, and what you can count on.
           </h2>
         </div>
 
@@ -28,14 +28,14 @@ export function ProcessSection() {
 
       {/* 2-Column Executive Trust Block */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-stretch">
-        {/* Left Column: 4-Step Execution Cadence + Guarantees (6 Cols) */}
+        {/* Left Column: Four steps + Guarantees (6 Cols) */}
         <div className="lg:col-span-6 flex flex-col justify-between space-y-4 sm:space-y-5">
           <div className="rounded-2xl p-5 sm:p-7 border border-border-subtle bg-surface-1 relative overflow-hidden flex-1">
             <div className="specular-top-light" />
 
             <div className="flex items-center justify-between pb-3 mb-3 sm:mb-4 border-b border-border-subtle">
               <span className="text-xs font-mono uppercase tracking-wider text-ink-primary font-medium">
-                4-Step Execution Cadence
+                Four steps
               </span>
               <span className="text-[10px] font-mono text-accent uppercase tracking-widest">
                 End-to-End
@@ -60,7 +60,7 @@ export function ProcessSection() {
                     </p>
 
                     <div className="text-[10px] font-mono text-accent pt-0.5">
-                      Deliverable: {step.deliverable}
+                      You get: {step.deliverable}
                     </div>
                   </div>
                 </div>
@@ -68,13 +68,13 @@ export function ProcessSection() {
             </div>
           </div>
 
-          {/* 4 Client Acceptance Guarantees */}
+          {/* What you can count on */}
           <div className="rounded-2xl p-4 sm:p-6 border border-border-subtle bg-surface-1 relative overflow-hidden">
             <div className="specular-top-light" />
 
             <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-accent mb-2.5 sm:mb-3">
               <Award className="w-4 h-4" />
-              <span>4 Client Acceptance Guarantees</span>
+              <span>What you can count on</span>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5">
@@ -96,7 +96,7 @@ export function ProcessSection() {
             <div className="space-y-4">
               <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-ink-primary pb-3 border-b border-border-subtle">
                 <Briefcase className="w-4 h-4 text-accent" />
-                <span>Verified Experience and Education</span>
+                <span>Experience and education</span>
               </div>
 
               {/* Experience */}
@@ -122,7 +122,7 @@ export function ProcessSection() {
               <div className="pt-3 border-t border-border-subtle space-y-2.5">
                 <div className="flex items-center gap-2 text-xs font-mono text-ink-muted uppercase tracking-wider">
                   <GraduationCap className="w-3.5 h-3.5 text-accent" />
-                  <span>Formal Education</span>
+                  <span>Education</span>
                 </div>
 
                 <div className="space-y-2">

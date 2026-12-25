@@ -47,7 +47,7 @@ export function MotionPlaygroundSection() {
         <div className="space-y-1">
           <div className="inline-flex items-center gap-2 text-[10px] sm:text-[11px] font-mono uppercase tracking-widest text-accent">
             <Activity className="w-3.5 h-3.5" />
-            <span>03 / Easing Lab</span>
+            <span>Easing Lab</span>
           </div>
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-ink-primary">
             Interactive Graph Editor <span className="font-serif italic font-normal">easing.</span>
@@ -55,7 +55,7 @@ export function MotionPlaygroundSection() {
         </div>
 
         <span className="text-[11px] sm:text-xs font-mono uppercase tracking-wider text-ink-muted">
-          GPU-Accelerated Kinetic Curves · 60 FPS
+          Bend the curves yourself
         </span>
       </div>
 

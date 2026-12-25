@@ -136,7 +136,7 @@ export function ProjectInquirySection() {
   const handleEmailSend = () => {
     const brief = validateAndGenerateBrief();
     if (!brief) return;
-    const subject = encodeURIComponent(`Motion Project Scope — ${projectType}`);
+    const subject = encodeURIComponent(`Motion project: ${projectType}`);
     window.location.href = `mailto:${profile.email}?subject=${subject}&body=${encodeURIComponent(brief)}`;
   };
 
@@ -181,7 +181,7 @@ export function ProjectInquirySection() {
         <div className="space-y-1">
           <div className="inline-flex items-center gap-2 text-[10px] sm:text-[11px] font-mono uppercase tracking-widest text-accent">
             <Sliders className="w-3.5 h-3.5" />
-            <span>06 / Project Scoper and Contact</span>
+            <span>Project Scoper and Contact</span>
           </div>
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-ink-primary">
             Scope your project and review direct <span className="font-serif italic font-normal">terms.</span>

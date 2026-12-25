@@ -92,17 +92,14 @@ export function HeroSection() {
           {/* Single Semantic <h1> Law */}
           <div className="space-y-1">
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-ink-primary leading-[1.1]">
-              MD Saifuddin — <br />
-              Clean, high-retention{" "}
-              <span className="font-serif italic font-normal text-ink-primary">
-                motion.
-              </span>
+              MD Saifuddin, <br />
+              motion designer in Dhaka.
             </h1>
           </div>
 
           {/* Concise Non-Repetitive Pitch */}
           <p className="text-sm sm:text-base text-ink-secondary leading-relaxed max-w-xl font-normal">
-            Crafting high-retention motion graphics, kinetic typography and digital product sequences in After Effects for SaaS products, gaming brands and content creators.
+            I make motion graphics, moving type and product films in After Effects for software companies, gaming brands and people who publish video.
           </p>
 
           {/* High-Acceptance Action Row (Mobile Optimized) */}
@@ -166,7 +163,7 @@ export function HeroSection() {
             <div className="relative aspect-[4/3] w-full overflow-hidden">
               <Image
                 src={profile.avatar}
-                alt={`${profile.fullName} — Motion Designer`}
+                alt={`${profile.fullName}, Motion Designer`}
                 width={1024}
                 height={768}
                 priority
@@ -199,9 +196,9 @@ export function HeroSection() {
         <div className="flex items-center justify-between px-1 mb-2.5 text-[10px] font-mono uppercase tracking-widest text-ink-muted">
           <div className="flex items-center gap-2">
             <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
-            <span className="text-ink-primary font-medium">Motion Production Suite</span>
+            <span className="text-ink-primary font-medium">What I work with</span>
           </div>
-          <span className="text-[9px] text-ink-muted hidden sm:inline">Right-to-Left · Hover to Pause</span>
+          <span className="text-[9px] text-ink-muted hidden sm:inline"></span>
         </div>
 
         {/* Continuous Open Strip: No side borders, smoothly blended into bg */}

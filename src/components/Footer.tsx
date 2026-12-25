@@ -92,7 +92,7 @@ export function Footer() {
             className="text-ink-secondary hover:text-ink-primary transition-colors notranslate inline-flex items-center gap-1 font-medium"
             translate="no"
           >
-            <span>Part of ZenVQ Ecosystem</span>
+            <span>Part of ZenVQ</span>
             <ExternalLink className="w-3 h-3 text-accent" />
           </a>
         </div>
