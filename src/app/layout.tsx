@@ -157,12 +157,7 @@ export default function RootLayout({
     <html lang="en" className="dark" suppressHydrationWarning>
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-        />
+        <link rel="preload" as="font" href="/fonts/plus-jakarta-sans.woff2" type="font/woff2" crossOrigin="anonymous" />
         {/* Preload High-Priority Studio Portrait WebP Asset */}
         <link rel="preload" as="image" href="/images/saif-portrait.webp?v=20261120" type="image/webp" />
         {/* Instant Hash Sanitizer: Strips #overview or any stale anchor so the URL is always cleanly https://saif.zenvq.com/ */}

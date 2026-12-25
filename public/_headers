@@ -7,8 +7,13 @@
   Cache-Control: public, max-age=31536000, immutable
   X-Content-Type-Options: nosniff
 
+# A new picture or font gets a new name or a new ?v= number
 /images/*
-  Cache-Control: public, max-age=0, s-maxage=0, must-revalidate
+  Cache-Control: public, max-age=31536000, immutable
+  X-Content-Type-Options: nosniff
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
   X-Content-Type-Options: nosniff
 
 /*.css
@@ -43,9 +48,8 @@
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
   Content-Type: text/plain; charset=utf-8
 
-# Global HTML Edge Caching & OWASP Security Headers
+# Security headers for everything. No Cache-Control here: Cloudflare would join it with the rules above. Pages are always asked again by default.
 /*
-  Cache-Control: public, max-age=0, s-maxage=0, must-revalidate
   X-DNS-Prefetch-Control: on
   Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
   X-Content-Type-Options: nosniff
