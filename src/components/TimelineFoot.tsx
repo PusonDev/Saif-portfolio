@@ -15,7 +15,7 @@ const code = (t: number) => { const f = Math.round(t * SECONDS * FPS); return `0
 export function TimelineFoot() {
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const el = box.current; if (!el) return; const stage = [...el.querySelectorAll<HTMLElement>(".tl-stage b")], head = el.querySelector<HTMLElement>(".tl-head")!, clock = el.querySelector<HTMLElement>(".tl-code")!, tracks = el.querySelector<HTMLElement>(".tl-tracks")!, still = matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("calm");
+    const el = box.current; if (!el) return; const stage = Array.from(el.querySelectorAll<HTMLElement>(".tl-stage b")), head = el.querySelector<HTMLElement>(".tl-head")!, clock = el.querySelector<HTMLElement>(".tl-code")!, tracks = el.querySelector<HTMLElement>(".tl-tracks")!, still = matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("calm");
     let t = still ? 0.6 : 0, id = 0, before = 0, seen = false, held = false, wide = tracks.clientWidth, told = "";
     const pose = () => {
       stage.forEach((b, i) => { const [a, z, o, e] = KEYS[i], come = clamp((t - a) / (z - a)), go = clamp((t - o) / (e - o)), k = back(come), g = away(go), side = i % 2 ? 1 : -1; b.style.transform = `translate3d(0, ${((1 - k) * 105 - g * 110).toFixed(2)}%, 0) rotate(${((1 - k) * 16 * side + g * 10 * side).toFixed(2)}deg)`; b.style.opacity = String(come > 0 && go < 1 ? 1 : 0); });

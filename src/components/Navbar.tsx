@@ -38,8 +38,8 @@ export function Navbar() {
       <nav
         className={`relative w-full max-w-6xl h-12 sm:h-14 transition-all duration-300 rounded-full px-3.5 sm:px-6 flex items-center justify-between gap-4 border ${
           isScrolled
-            ? "bg-canvas/90 backdrop-blur-xl border-border-strong shadow-lg"
-            : "bg-surface-1/90 backdrop-blur-md border-border-subtle"
+            ? "bar-paper border-border-strong shadow-lg"
+            : "bar-paper border-border-subtle"
         }`}
       >
         <ScrollTimeline />
@@ -125,7 +125,8 @@ export function Navbar() {
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             type="button"
-            aria-label="Toggle mobile navigation menu"
+            aria-label="Menu"
+            aria-expanded={mobileMenuOpen}
             className="lg:hidden w-8 h-8 rounded-full border border-border-subtle bg-surface-2 flex items-center justify-center text-ink-primary cursor-pointer shrink-0"
           >
             {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
@@ -135,16 +136,18 @@ export function Navbar() {
 
       {/* Mobile & Tablet Slide-down Navigation Menu */}
       {mobileMenuOpen && (
-        <div className="lg:hidden fixed top-20 left-4 right-4 z-40 rounded-2xl border border-border-strong bg-canvas/95 backdrop-blur-2xl p-6 shadow-md flex flex-col gap-4">
-          <div className="flex flex-col gap-3">
-            {portfolioData.navigation.map((item) => (
+        <div className="layer-menu lg:hidden fixed top-20 left-3 right-3 z-40 rounded-2xl border border-border-strong p-5 shadow-md flex flex-col gap-4">
+          {/* Every place is a layer: its bar grows on the timeline, one after the other */}
+          <div className="layer-menu-rows">
+            {portfolioData.navigation.map((item, i) => (
               <a
                 key={item.href}
                 href={item.href}
                 onClick={(e) => handleNavClick(e, item.href)}
-                className="text-sm font-mono tracking-wider text-ink-secondary hover:text-ink-primary uppercase py-1 border-b border-border-subtle/50 cursor-pointer"
+                style={{ "--i": i } as React.CSSProperties}
               >
                 {item.label}
+                <i aria-hidden="true" />
               </a>
             ))}
           </div>
