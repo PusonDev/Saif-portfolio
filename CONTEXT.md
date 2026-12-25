@@ -25,9 +25,12 @@
 
 ## 5. Architectural Invariants & Gotchas
 - **Policies:** Zero Oxford commas, 100% Halal media (zero female imagery, zero music), zero `shadow-2xl`, zero `Seamless` buzzwords, return link to `https://zenvq.com`.
+- **Head and foot speak like a motion designer.** The bar is a timeline with a keyframe for every section (`ScrollTimeline.tsx`). The rows of the phone menu are layers whose bars grow one after the other. The page ends with a composition that plays the letters of the name, and visitors can pull the playhead and the keyframes (`TimelineFoot.tsx`).
+- **Colours with a transparency:** the Tailwind colours here are CSS variables, so classes like `bg-canvas/90` are left out without a warning. Use `.bar-paper` or `color-mix` in `globals.css`.
 
 ## 6. Active Work & Rolling Log
 - **Current Focus:** Maintain `99%` live audit score (`83ms` latency, `100%` Security) and `100/100` `slop_linter` pass.
+- **2026-12-26:** New bar, phone menu and foot. The version before has the Git tag `before-head-foot-20261225`.
 - **2026-12-20:** Bootstrapped `CONTEXT.md`.
 - **2026-12-19:** `93abb8a` replaced 8 `Seamless` buzzwords and 5 `shadow-2xl` (`100/100 PASS`).
 - **2026-11-25:** Connected GitHub repo and enabled Cloudflare Pages auto-deploy (`Git Provider: Yes`).
