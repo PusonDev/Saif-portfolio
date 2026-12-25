@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { portfolioData } from "@/data/portfolioData";
+import { TimelineFoot } from "./TimelineFoot";
 import { ExternalLink, Copy, Check, MessageCircle, Instagram } from "lucide-react";
 
 export function Footer() {
@@ -16,8 +17,9 @@ export function Footer() {
   };
 
   return (
-    <footer className="border-t border-border-subtle bg-canvas py-6 px-4 sm:px-8 mt-auto select-none">
-      <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-xs font-mono text-ink-muted">
+    <footer className="border-t border-border-subtle bg-canvas pt-10 pb-8 px-4 sm:px-8 mt-auto overflow-hidden">
+      <TimelineFoot />
+      <div className="max-w-6xl mx-auto mt-10 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-ink-secondary [&_a]:min-h-[44px] [&_button]:min-h-[44px]">
         {/* Left: Copyright & Location */}
         <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-2 gap-y-1 text-center">
           <span>© {currentYear} {profile.fullName}</span>
