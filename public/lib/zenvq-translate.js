@@ -128,9 +128,15 @@
   let isMutating = false;
   let observerTimer = null;
 
+  // Under its old name the cache also kept English words as translations, whenever Google had refused. That one is deleted.
+  const CACHE = "zenvq_tx_v3_";
+  try {
+    Object.keys(localStorage).forEach((key) => { if (key.startsWith("zenvq_tx_v2_")) localStorage.removeItem(key); });
+  } catch {}
+
   function getCache(lang) {
     try {
-      return JSON.parse(localStorage.getItem("zenvq_tx_v2_" + lang) || "{}");
+      return JSON.parse(localStorage.getItem(CACHE + lang) || "{}");
     } catch {
       return {};
     }
@@ -138,7 +144,7 @@
 
   function saveCache(lang, cacheObj) {
     try {
-      localStorage.setItem("zenvq_tx_v2_" + lang, JSON.stringify(cacheObj));
+      localStorage.setItem(CACHE + lang, JSON.stringify(cacheObj));
     } catch {}
   }
 
@@ -212,7 +218,14 @@
     return priorityNodes.concat(normalNodes);
   }
 
+  // Google refuses when too many questions come at once. Then nothing is asked for a minute. An answer that did not come is no translation, so it is
+  // never kept: before, the English words went into the cache as if they were the translation, over the right ones and for every later visit.
+  let pausedUntil = 0;
+  const refused = (res) => { if (res.status === 429) pausedUntil = Date.now() + 60000; return !res.ok; };
+
+  /** Gives the translation of one text, or null when Google did not answer. */
   async function fetchSingleString(str, targetLang) {
+    if (Date.now() < pausedUntil) return null;
     const url =
       "https://translate.googleapis.com/translate_a/single?client=dict-chrome-ex&sl=auto&tl=" +
       encodeURIComponent(targetLang) +
@@ -220,15 +233,15 @@
       encodeURIComponent(str);
     try {
       const res = await fetch(url);
-      if (!res.ok) return str;
+      if (refused(res)) return null;
       const data = await res.json();
       if (Array.isArray(data) && Array.isArray(data[0])) {
         return data[0].map((part) => part[0]).join("").trim();
       }
     } catch {
-      // Return original on error
+      // No connection, the next visit asks again
     }
-    return str;
+    return null;
   }
 
   async function fetchBatchTranslation(strings, targetLang) {
@@ -252,6 +265,7 @@
     const results = {};
     await Promise.all(
       chunks.map(async (chunk) => {
+        if (Date.now() < pausedUntil) return;
         const joined = chunk.join(delimiter);
         const url =
           "https://translate.googleapis.com/translate_a/single?client=dict-chrome-ex&sl=auto&tl=" +
@@ -260,14 +274,14 @@
           encodeURIComponent(joined);
         try {
           const res = await fetch(url);
-          if (res.ok) {
+          if (!refused(res)) {
             const data = await res.json();
             if (Array.isArray(data) && Array.isArray(data[0])) {
               const fullTranslated = data[0].map((part) => part[0]).join("");
               const splitParts = fullTranslated.split(/\s*=====\s*/);
               if (splitParts.length === chunk.length) {
                 chunk.forEach((orig, idx) => {
-                  results[orig] = (splitParts[idx] || orig).trim();
+                  if (splitParts[idx]) results[orig] = splitParts[idx].trim();
                 });
                 return;
               }
