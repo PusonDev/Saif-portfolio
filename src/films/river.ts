@@ -11,7 +11,7 @@ const luck = (n: number) => { const x = Math.sin(n * 127.1) * 43758.5453; return
 const height = (t: number) => mix(LINE + 190, 700, softly(part(t, 0.2, 2.6)));
 
 function sky(c: C, t: number) {
-  const g = c.createLinearGradient(0, 0, 0, LINE); g.addColorStop(0, INK); g.addColorStop(0.55, "#0f2229"); g.addColorStop(1, "#1d4a4b"); c.fillStyle = g; c.fillRect(0, 0, W, LINE + 4);
+  const g = c.createLinearGradient(0, 0, 0, LINE); g.addColorStop(0, INK); g.addColorStop(0.55, "#0f2229"); g.addColorStop(1, "#1d4a4b"); c.fillStyle = g; c.fillRect(0, 0, W, LINE + 4); c.fillStyle = "#1c4547"; c.fillRect(0, LINE + 2, W, 130); // the far water, the boat floats before it
   c.fillStyle = PAPER; for (let i = 0; i < 34; i++) { const y = luck(i + 40) * 620, k = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(t * (1 + luck(i) * 2) * 1.57 + i)); c.globalAlpha = k * (1 - y / 760); c.beginPath(); c.arc(luck(i) * W, y, 1.6 + luck(i + 9) * 2.2, 0, 7); c.fill(); } c.globalAlpha = 1;
   // long flat clouds, the near ones faster
   for (const [y, w, x, v, a] of [[560, 420, 90, 14, 0.1], [642, 560, 480, 22, 0.13], [742, 380, 120, 34, 0.12], [830, 640, 420, 44, 0.16]]) { c.globalAlpha = a; c.fillStyle = "#bfe9dc"; const cx = x + Math.sin((t / 8) * Math.PI * 2) * v; c.beginPath(); c.roundRect(cx, y, w, 24, 12); c.roundRect(cx + w * 0.22, y - 20, w * 0.44, 24, 12); c.fill(); } c.globalAlpha = 1;
@@ -19,7 +19,7 @@ function sky(c: C, t: number) {
 
 function sun(c: C, t: number) {
   const y = height(t), r = 168, gone = leave(part(t, 7.3, 8)), wait = part(t, 0.95, 3.95), thanks = over(part(t, 3.95, 4.5)); c.save(); c.beginPath(); c.rect(0, 0, W, LINE); c.clip();
-  const halo = c.createRadialGradient(SUN, y, r * 0.6, SUN, y, r * 3.1); halo.addColorStop(0, "rgb(255 198 92 / .5)"); halo.addColorStop(1, "rgb(255 198 92 / 0)"); c.fillStyle = halo; c.fillRect(0, 0, W, LINE);
+  const halo = c.createRadialGradient(SUN, y, r * 0.6, SUN, y, r * 3.1); halo.addColorStop(0, "rgb(255 198 92 / .5)"); halo.addColorStop(1, "rgb(255 198 92 / 0)"); c.fillStyle = halo; c.fillRect(0, y - r * 3.1, W, r * 6.2);
   c.fillStyle = AMBER; c.beginPath(); c.arc(SUN, y, r * (1 + Math.max(0, thanks - 1) * 0.7) * (1 - gone * 0.06), 0, 7); c.fill();
   // the ring counts three seconds, then it opens like a wave
   c.lineCap = "round"; c.lineWidth = 11; c.strokeStyle = "rgb(246 244 238 / .2)"; if (wait > 0 && wait < 1) { c.beginPath(); c.arc(SUN, y, r + 52, 0, 7); c.stroke(); }
@@ -42,7 +42,7 @@ function boat(c: C, t: number) {
 }
 
 function water(c: C, t: number) {
-  const g = c.createLinearGradient(0, LINE, 0, H); g.addColorStop(0, "#1c4547"); g.addColorStop(0.3, DEEP); g.addColorStop(1, "#0a1216"); c.save(); c.beginPath(); c.moveTo(0, LINE + 96); for (let x = 0; x <= W; x += 18) c.lineTo(x, LINE + 96 + Math.sin(x * 0.013 + t * 1.57) * 9 + Math.sin(x * 0.029 - t * 3.14) * 4); c.lineTo(W, H); c.lineTo(0, H); c.closePath(); c.fillStyle = g; c.fill(); c.clip();
+  const g = c.createLinearGradient(0, LINE, 0, H); g.addColorStop(0, "#1c4547"); g.addColorStop(0.3, DEEP); g.addColorStop(1, "#0a1216"); c.save(); c.beginPath(); c.moveTo(0, LINE + 96); for (let x = 0; x <= W; x += 18) c.lineTo(x, LINE + 96 + Math.sin(x * 0.013 + t * 1.57) * 9 + Math.sin(x * 0.029 - t * 3.14) * 4); c.lineTo(W, H); c.lineTo(0, H); c.closePath(); c.fillStyle = g; c.fill();
   // the light of the sun lies on the water in short strokes
   const lit = 1 - part(height(t), 760, LINE + 150); c.fillStyle = AMBER; for (let i = 0; i < 17; i++) { const y = LINE + 116 + i * 25, w = (250 - i * 9) * (0.62 + 0.38 * Math.sin(i * 1.9 + t * 3.14)), x = SUN + Math.sin(i * 2.3 + t * 1.57) * 24; c.globalAlpha = lit * (0.86 - i * 0.043); c.beginPath(); c.roundRect(x - w / 2, y, Math.max(8, w), 9, 5); c.fill(); }
   c.globalAlpha = 1; c.lineCap = "round"; for (let b = 0; b < 9; b++) { const y0 = LINE + 150 + b * b * 5.6 + b * 26; c.strokeStyle = b % 3 === 1 ? GREEN : "#bfe9dc"; c.globalAlpha = b % 3 === 1 ? 0.75 : 0.16 + b * 0.022; c.lineWidth = 2.5 + b * 0.75; c.beginPath(); const from = ((luck(b + 3) * W + (b % 2 ? 1 : -1) * (t / 8) * W) % W + W) % W; for (const off of [-W, 0]) { const l = 230 + luck(b) * 330; for (let x = 0; x <= l; x += 16) { const px = from + off + x, py = y0 + Math.sin(px * 0.017 + t * 1.57 * (1 + (b % 3))) * (6 + b); if (x) c.lineTo(px, py); else c.moveTo(px, py); } } c.stroke(); } c.restore(); c.globalAlpha = 1;

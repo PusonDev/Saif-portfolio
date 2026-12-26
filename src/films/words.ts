@@ -43,7 +43,7 @@ function easing(c: CanvasRenderingContext2D, t: number) {
 /** 3.4 to 6.6 seconds: six columns, a letter in each. They fall on the beat and jump on the beat. */
 const BEAT = 0.2, B0 = 3.52;
 function rhythm(c: CanvasRenderingContext2D, t: number) {
-  const n = 6, w = W / n, size = 300, word = "RHYTHM", away = 6.02;
+  const n = 6, w = W / n, size = 276, word = "RHYTHM", away = 6.02;
   for (let i = 0; i < n; i++) {
     const go = leave(part(t, away + i * 0.05, away + 0.42 + i * 0.05)), side = i % 2 ? 1 : -1; c.save(); c.translate(0, go * side * (H + 40)); c.beginPath(); c.rect(i * w - 1, 0, w + 2, H); c.clip();
     c.fillStyle = i % 2 ? "#00d68f" : GREEN; c.fillRect(i * w - 1, 0, w + 2, H); const k = part(t, B0 + i * BEAT * 0.62, B0 + i * BEAT * 0.62 + 0.36);

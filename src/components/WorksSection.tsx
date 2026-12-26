@@ -45,7 +45,7 @@ export function WorksSection() {
           <LayerStage clock={clock} />
           <div className="film-text">
             <h3>Logo reveals and layered artwork</h3>
-            <p>Artboards from Illustrator and Photoshop come apart into clean layers, move in After Effects and leave through Media Encoder. Here the film beside it is taken apart: both show the same moment.</p>
+            <p>Artboards from Illustrator and Photoshop come apart into clean layers, move in After Effects and leave through Media Encoder. Here the film of the river is taken apart: both show the same moment.</p>
             <p className="film-tools">Illustrator, Photoshop, After Effects</p>
             <p>{out("See the artwork")}</p>
           </div>

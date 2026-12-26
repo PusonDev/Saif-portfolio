@@ -25,4 +25,8 @@ export function bezier(x1: number, y1: number, x2: number, y2: number) {
 export type Film = { seconds: number; width: number; height: number; keys: number[]; draw: (c: CanvasRenderingContext2D, t: number) => void };
 export const INK = "#0b0b10", PAPER = "#f6f4ee", GREEN = "#00e599", AMBER = "#ffc65c", DEEP = "#10333b";
 export const FACE = '"Plus Jakarta Sans", "Jakarta Stand-in", system-ui, sans-serif';
+/**
+ * How sharp the films are drawn. A computer without a graphics chip needs long for a large picture, so every film gets smaller pictures when they come too slowly.
+ */
+export const pace = { sharp: 1, slow: 0, late(ms: number) { this.slow = ms > 48 ? this.slow + 1 : Math.max(0, this.slow - 1); if (this.slow > 10 && this.sharp > 0.4) { this.sharp = Math.max(0.36, this.sharp * 0.7); this.slow = 0; } } };
 export const calm = () => typeof window === "undefined" || window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("calm");
