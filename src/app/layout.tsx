@@ -189,7 +189,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdData) }}
         />
         {/* ZenVQ Universal Live Translation Engine */}
-        <script src="/lib/zenvq-translate.js" defer></script>
+        <script src="/lib/zenvq-translate.js?v=3" defer></script>
       </head>
       <body className="font-sans antialiased bg-canvas text-ink-primary min-h-screen flex flex-col">
         <LaserCursor theme="motion" />
