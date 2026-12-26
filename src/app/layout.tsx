@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./comp.css";
 import { LaserCursor } from "@/components/LaserCursor";
 import { TorchlightOverlay } from "@/components/TorchlightOverlay";
 

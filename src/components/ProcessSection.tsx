@@ -1,167 +1,35 @@
-"use client";
-
 import React from "react";
 import { portfolioData } from "@/data/portfolioData";
-import { ShieldCheck, GraduationCap, CheckCircle2, Award, Briefcase } from "lucide-react";
 
+const STEPS = [
+  { title: "Listening", text: "I read the script and look at the rhythm, the colours and the letters you like, before a project file is opened.", get: "a sheet with the direction" },
+  { title: "Drawing", text: "The artwork and the letters are built in Illustrator and Photoshop, in layers that stay sharp at every size.", get: "the layered artwork" },
+  { title: "Moving", text: "The curves are set by hand in the graph editor of After Effects, with masks and a camera where they help.", get: "the first version of the film" },
+  { title: "Finishing", text: "Pictures land on the words of the speaker, then the film leaves in 4K or 1080p.", get: "the masters and the project file" },
+];
+const PROMISES = ["Every curve is set by hand", "You get the After Effects project in tidy folders", "Upright 9:16 and wide 16:9, both made for their format", "You write to me and I answer, by WhatsApp or email"];
+
+/** A ball jumps from step to step while somebody scrolls. */
 export function ProcessSection() {
-  const { processCadence, credentials } = portfolioData;
-
+  const { instagramUrl, instagramHandle } = portfolioData.profile;
   return (
-    <section id="process" className="py-10 sm:py-14 px-4 sm:px-8 max-w-5xl mx-auto w-full scroll-mt-20">
-      {/* Section Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 mb-5 sm:mb-7 pb-4 border-b border-border-subtle">
-        <div className="space-y-1">
-          <div className="inline-flex items-center gap-2 text-[10px] sm:text-[11px] font-mono uppercase tracking-widest text-accent">
-            <ShieldCheck className="w-3.5 h-3.5" />
-            <span>How I work</span>
-          </div>
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-ink-primary">
-            Four steps, and what you can count on.
-          </h2>
-        </div>
-
-        <span className="text-[11px] sm:text-xs font-mono uppercase tracking-wider text-ink-muted">
-          Milestone College · British Council Trained
-        </span>
+    <section id="process" className="films">
+      <header className="films-head">
+        <h2>Four jumps to the finished film.</h2>
+        <p>After each one you hold something in your hands, and you can still say what should be different.</p>
+      </header>
+      <div className="beat">
+        <svg viewBox="0 0 1200 150" aria-hidden="true"><path d="M-60 34Q-10 40 16 128Q166 -78 316 128Q466 -60 616 128Q766 -42 916 128Q1050 0 1190 128" /><circle r="14" /></svg>
+        <ol>{STEPS.map((s, i) => <li key={s.title}><h3><b aria-hidden="true">{i + 1}</b> {s.title}</h3><p>{s.text}</p><p className="beat-get">You get {s.get}.</p></li>)}</ol>
       </div>
-
-      {/* 2-Column Executive Trust Block */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-stretch">
-        {/* Left Column: Four steps + Guarantees (6 Cols) */}
-        <div className="lg:col-span-6 flex flex-col justify-between space-y-4 sm:space-y-5">
-          <div className="rounded-2xl p-5 sm:p-7 border border-border-subtle bg-surface-1 relative overflow-hidden flex-1">
-            <div className="specular-top-light" />
-
-            <div className="flex items-center justify-between pb-3 mb-3 sm:mb-4 border-b border-border-subtle">
-              <span className="text-xs font-mono uppercase tracking-wider text-ink-primary font-medium">
-                Four steps
-              </span>
-              <span className="text-[10px] font-mono text-accent uppercase tracking-widest">
-                End-to-End
-              </span>
-            </div>
-
-            <div className="space-y-3.5 sm:space-y-4">
-              {processCadence.map((step) => (
-                <div key={step.step} className="flex items-start gap-3 sm:gap-3.5 group">
-                  <div className="w-7 h-7 rounded-lg bg-surface-2 border border-border-subtle flex items-center justify-center font-mono text-xs font-semibold text-accent shrink-0 mt-0.5 group-hover:scale-105 transition-transform">
-                    {step.step}
-                  </div>
-
-                  <div className="space-y-0.5 flex-1 min-w-0">
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between text-xs font-mono gap-0.5 sm:gap-1">
-                      <span className="font-semibold text-ink-primary text-xs sm:text-sm">{step.title}</span>
-                      <span className="text-[10px] text-ink-muted shrink-0">{step.tools}</span>
-                    </div>
-
-                    <p className="text-xs text-ink-secondary leading-relaxed font-normal pt-0.5">
-                      {step.description}
-                    </p>
-
-                    <div className="text-[10px] font-mono text-accent pt-0.5">
-                      You get: {step.deliverable}
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* What you can count on */}
-          <div className="rounded-2xl p-4 sm:p-6 border border-border-subtle bg-surface-1 relative overflow-hidden">
-            <div className="specular-top-light" />
-
-            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-accent mb-2.5 sm:mb-3">
-              <Award className="w-4 h-4" />
-              <span>What you can count on</span>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5">
-              {credentials.guarantees.map((g, idx) => (
-                <div key={idx} className="flex items-start gap-2 text-xs font-sans text-ink-secondary">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-accent shrink-0 mt-0.5" />
-                  <span>{g}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Right Column: Verified Credentials & Education (6 Cols) */}
-        <div className="lg:col-span-6">
-          <div className="h-full rounded-2xl p-5 sm:p-7 border border-border-subtle bg-surface-1 relative overflow-hidden space-y-4 flex flex-col justify-between">
-            <div className="specular-top-light" />
-
-            <div className="space-y-4">
-              <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-ink-primary pb-3 border-b border-border-subtle">
-                <Briefcase className="w-4 h-4 text-accent" />
-                <span>Experience and education</span>
-              </div>
-
-              {/* Experience */}
-              <div className="space-y-1.5">
-                <div className="flex items-center justify-between text-xs font-mono">
-                  <span className="text-ink-primary font-semibold text-sm">{credentials.experience.role}</span>
-                  <span className="text-accent">{credentials.experience.period}</span>
-                </div>
-                <p className="text-xs font-mono text-ink-muted">
-                  {credentials.experience.subRole}: {credentials.experience.handle}
-                </p>
-                <ul className="space-y-1 text-xs text-ink-secondary font-normal pt-1">
-                  {credentials.experience.points.map((pt, idx) => (
-                    <li key={idx} className="flex items-start gap-2">
-                      <span className="text-accent mt-0.5">•</span>
-                      <span>{pt}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Education */}
-              <div className="pt-3 border-t border-border-subtle space-y-2.5">
-                <div className="flex items-center gap-2 text-xs font-mono text-ink-muted uppercase tracking-wider">
-                  <GraduationCap className="w-3.5 h-3.5 text-accent" />
-                  <span>Education</span>
-                </div>
-
-                <div className="space-y-2">
-                  {credentials.education.map((item, idx) => (
-                    <div key={idx} className="flex items-start justify-between text-xs font-mono">
-                      <div>
-                        <div className="text-ink-primary font-medium">{item.institution}</div>
-                        <div className="text-ink-muted text-[11px]">{item.title}</div>
-                      </div>
-                      <span className="text-accent">{item.year}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* Bottom Meta Details */}
-            <div className="space-y-2.5 pt-3 border-t border-border-subtle">
-              {/* Languages (All 4 Verified) */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs font-mono">
-                <span className="text-ink-muted uppercase tracking-wider shrink-0">Languages:</span>
-                <span className="text-ink-primary font-medium sm:text-right">{credentials.languages}</span>
-              </div>
-
-              {/* Professional Skills */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs font-mono">
-                <span className="text-ink-muted uppercase tracking-wider shrink-0">Professional Skills:</span>
-                <span className="text-ink-secondary text-[11px] sm:text-right">{credentials.strengths.join(" · ")}</span>
-              </div>
-
-              {/* Interests */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs font-mono">
-                <span className="text-ink-muted uppercase tracking-wider shrink-0">Interests:</span>
-                <span className="text-ink-secondary text-[11px] sm:text-right">{credentials.interests.join(" · ")}</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <ul className="promises">{PROMISES.map((p) => <li key={p}>{p}</li>)}</ul>
+      <dl className="life">
+        <div><dt>Work</dt><dd><p><b>Freelance motion designer</b>, 2026 until now, <a href={instagramUrl} target="_blank" rel="noreferrer">{instagramHandle}</a></p><p>Interface films, moving type, logo reveals and transitions in After Effects. Promotional films and short stories for software, gaming brands and social media. The whole way from the idea and the vector artwork to the last render.</p></dd></div>
+        <div><dt>School</dt><dd><p><b>British Council</b>, 2025, preparation for the IELTS test</p><p><b>Milestone College</b>, 2024, Higher Secondary Certificate</p></dd></div>
+        <div><dt>Languages</dt><dd><p>Bangla is my first language. I work in English and speak Hindi and Urdu fluently.</p></dd></div>
+        <div><dt>Good at</dt><dd><p>Finding ideas, keeping time and learning new things.</p></dd></div>
+        <div><dt>Likes</dt><dd><p>Motion design, technology, games and films.</p></dd></div>
+      </dl>
     </section>
   );
 }
